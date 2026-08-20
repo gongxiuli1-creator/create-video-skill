@@ -75,10 +75,21 @@ def group_words(words: list[dict], source_text: str = "", max_width: float = 18.
 
 
 def _make_cue(units: list[dict]) -> dict:
-    text = "".join(u["text"] for u in units)
-    # Latin runs need spaces back; CJK does not. Join heuristically.
-    text = re.sub(r"(?<=[A-Za-z0-9])(?=[A-Za-z0-9])", "", text)
+    # TTS word boundaries arrive without whitespace, so spacing is rebuilt here:
+    # two latin/digit tokens get a space between them, CJK joins seamlessly.
+    text = ""
+    for u in units:
+        token = u["text"]
+        if text and _needs_space(text[-1], token[0]):
+            text += " "
+        text += token
     return {"start": units[0]["start"], "end": units[-1]["end"], "text": text.strip()}
+
+
+def _needs_space(prev: str, nxt: str) -> bool:
+    latin = lambda ch: ch.isascii() and (ch.isalnum() or ch in ")%\"'")
+    latin_start = lambda ch: ch.isascii() and (ch.isalnum() or ch in "([$\"'")
+    return latin(prev) and latin_start(nxt)
 
 
 def _punctuation_map(words: list[dict], source_text: str) -> dict[int, tuple[bool, bool]]:
@@ -133,8 +144,10 @@ def wrap_line(text: str, max_width: float) -> str:
     best_i, best_delta = len(text) // 2, 1e9
     for i in range(1, len(text)):
         delta = abs(visual_width(text[:i]) - target)
-        if text[i - 1] in ALL_STOPS or text[i] == " ":
+        if text[i - 1] in ALL_STOPS or text[i] == " " or text[i - 1] == " ":
             delta -= 1.5  # prefer breaking at a natural pause
+        elif text[i - 1].isascii() and text[i].isascii():
+            delta += 3.0  # never split inside an English word if any alternative exists
         if delta < best_delta:
             best_delta, best_i = delta, i
     return text[:best_i].strip() + r"\N" + text[best_i:].strip()

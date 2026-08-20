@@ -179,10 +179,13 @@ def _renders_cjk(path: str) -> bool:
     return False
 
 
-def resolve_font(preferred: str | None = None) -> tuple[str, str]:
-    """Return (font_file, font_family) for a face that can render CJK.
+def resolve_font(preferred: str | None = None, need_cjk: bool = True) -> tuple[str, str]:
+    """Return (font_file, font_family) for the subtitle/title face.
 
     `preferred` may be a font file path or a family name from the storyboard.
+    CJK coverage is only demanded when the storyboard actually contains CJK
+    text (`need_cjk`) -- an English-only video renders fine on a machine with
+    no Chinese fonts, and refusing to build there would be a false failure.
     """
     if preferred and Path(preferred).exists():
         return preferred, Path(preferred).stem
@@ -203,11 +206,34 @@ def resolve_font(preferred: str | None = None) -> tuple[str, str]:
         if _renders_cjk(file):
             return file, family
 
+    if not need_cjk:
+        # Any solid sans face will do for latin-only text; ask fontconfig.
+        if shutil.which("fc-match"):
+            for query in ([preferred] if preferred else []) + ["sans-serif:style=Bold", "sans-serif"]:
+                out = subprocess.run(["fc-match", "-f", "%{file}\t%{family}", query],
+                                     capture_output=True, text=True)
+                if out.returncode == 0 and "\t" in out.stdout:
+                    file, family = out.stdout.split("\t", 1)
+                    if file and Path(file).exists():
+                        return file, family.split(",")[0].strip()
+
     raise BuildError(
-        "No font with Chinese glyph coverage was found. Install one "
-        "(Ubuntu: sudo apt install fonts-noto-cjk | macOS ships PingFang) "
+        "No font with Chinese glyph coverage was found, and the storyboard "
+        "contains Chinese text. Install one (Ubuntu: sudo apt install fonts-noto-cjk | "
+        "macOS ships PingFang | Windows ships Microsoft YaHei) "
         "or set \"font\" in the storyboard to a .ttf/.otf/.ttc path."
     )
+
+
+def storyboard_has_cjk(shots: list[dict]) -> bool:
+    """Does any narration or on-screen text actually need CJK glyphs?"""
+    def any_cjk(value) -> bool:
+        if isinstance(value, str):
+            return any("一" <= ch <= "鿿" or "぀" <= ch <= "ヿ" for ch in value)
+        if isinstance(value, dict):
+            return any(any_cjk(v) for v in value.values())
+        return False
+    return any(any_cjk(s.get("narration")) or any_cjk(s.get("text")) for s in shots)
 
 
 # ---------------------------------------------------------------- filters
@@ -615,7 +641,7 @@ def build(storyboard_path: Path, preview: bool = False, dry_run: bool = False,
     if preview and not out_override:
         out_path = out_path.with_name(out_path.stem + "_preview" + out_path.suffix)
 
-    font_file, font_family = resolve_font(cfg.get("font"))
+    font_file, font_family = resolve_font(cfg.get("font"), storyboard_has_cjk(shots))
 
     # A subtitle line that runs past the frame edge is the single most common way
     # a burnt-in caption gets ruined, and it depends on resolution, font size and

@@ -263,6 +263,11 @@ free to fix here and expensive to fix after an encode.
 `rate: "+8%"` to `"+12%"` suits short-form video — the default pace sounds slow
 next to what viewers are used to on TikTok and Douyin.
 
+The subtitle language simply follows the narration language — pick an `en-US`
+voice and write English narration to get English subtitles. English-only
+storyboards do not need a CJK font; Chinese ones do (the build checks the
+storyboard and only demands CJK glyph coverage when Chinese text is present).
+
 ## Caching
 
 TTS clips, composed frames and rendered shot clips are all content-addressed in

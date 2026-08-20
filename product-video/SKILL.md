@@ -177,6 +177,22 @@ takes down the whole upload.
 | `references/copywriting.md` | Script structures, hooks, TTS-safe phrasing, ad-law traps |
 | `references/troubleshooting.md` | Install, platform specs, failure modes, speed |
 
+## Language
+
+The pipeline is language-agnostic: subtitles are cut from whatever the TTS
+engine speaks, so choosing the language is just choosing the voice.
+
+- **Chinese**: `"voice": {"name": "zh-CN-XiaoxiaoNeural"}` — needs a font with
+  CJK glyphs (auto-detected and verified; `check_env.py` reports what's there).
+- **English**: `"voice": {"name": "en-US-JennyNeural"}` (or `en-US-GuyNeural`) —
+  works with any sans font, no CJK font required. Word spacing and word-boundary
+  line wrapping are handled automatically.
+- **Mixed copy** (中文 narration with English product names) is fine — width is
+  measured per glyph, and latin runs inside CJK text keep their spacing.
+- One video, one language of subtitles. For a bilingual release, render twice
+  from two storyboards that share the same `shots` images — the cache makes the
+  second render cheap.
+
 ## Working without TTS
 
 If `edge-tts` cannot reach the network, the render still completes with a silent

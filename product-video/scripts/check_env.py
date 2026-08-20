@@ -75,9 +75,17 @@ def main() -> int:
         from build_video import resolve_font
         file, family = resolve_font()
         print(f"{OK} CJK font: {family}  ({file})")
-    except Exception as exc:
-        print(f"{BAD} {exc}\n     ->  {hint('font')}")
-        problems += 1
+    except Exception:
+        # Not fatal on its own: English-only videos render fine with any sans
+        # face, and build_video only demands CJK when the storyboard contains
+        # Chinese text. But flag it loudly -- Chinese subtitles need this.
+        try:
+            file, family = resolve_font(need_cjk=False)
+            print(f"{WARN} no Chinese-capable font (English-only videos OK, "
+                  f"will use {family}). For Chinese subtitles:  {hint('font')}")
+        except Exception as exc:
+            print(f"{BAD} no usable subtitle font at all: {exc}\n     ->  {hint('font')}")
+            problems += 1
 
     # ---- live TTS
     if args.tts:
