@@ -1,0 +1,7 @@
+{
+  "_comment": "Beauty, food, apparel, marketplace listings. Warm off-white keeps the product the only saturated thing in frame. Pair with dark subtitle text or a heavier outline.",
+  "background": { "type": "solid", "color": "#F4F1EC" },
+  "product": { "scale": 0.82, "radius": 28, "offset_y": -0.02, "trim_white": true,
+               "shadow": { "blur": 48, "opacity": 0.22, "dy": 20 } },
+  "vignette": 0.10
+}

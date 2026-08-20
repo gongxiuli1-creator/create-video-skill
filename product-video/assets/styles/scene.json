@@ -1,0 +1,7 @@
+{
+  "_comment": "Use when you have an AI-generated or photographed lifestyle scene. Point background.file at it; the product is composited on top so one scene can back several shots.",
+  "background": { "type": "image", "file": "scenes/kitchen.jpg", "blur": 18, "darken": 0.25 },
+  "product": { "scale": 0.66, "radius": 32, "offset_y": 0.04, "trim_white": true,
+               "shadow": { "blur": 60, "opacity": 0.5, "dy": 28 } },
+  "vignette": 0.24
+}

@@ -1,0 +1,7 @@
+{
+  "_comment": "Jewellery, watches, spirits, high-ticket goods. Near-black with a heavy vignette so the product looks lit rather than pasted.",
+  "background": { "type": "gradient", "colors": ["#000000", "#241C10"], "angle": 120 },
+  "product": { "scale": 0.72, "radius": 24, "offset_y": -0.04, "trim_white": true,
+               "shadow": { "blur": 80, "opacity": 0.7, "dy": 34 } },
+  "vignette": 0.40
+}

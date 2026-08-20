@@ -1,0 +1,47 @@
+{
+  "_comment": "Smoke test. Run `python3 make_placeholders.py` first to generate the synthetic images, then `python3 ../../product-video/scripts/build_video.py storyboard.json` to confirm the install renders end to end.",
+  "output": "out/demo.mp4",
+  "aspect": "9:16",
+  "fps": 30,
+  "voice": {
+    "name": "zh-CN-XiaoxiaoNeural",
+    "rate": "+8%"
+  },
+  "frame_style": "../../product-video/assets/styles/tech-blue.json",
+  "defaults": {
+    "transition": "fade",
+    "transition_duration": 0.6,
+    "motion": "auto"
+  },
+  "shots": [
+    {
+      "image": "imgs/p1.jpg",
+      "narration": "每天通勤两小时，耳朵却一直在受罪。",
+      "text": {
+        "headline": "通勤两小时",
+        "sub": "耳朵不该受罪",
+        "position": "top"
+      },
+      "motion": "zoom_in"
+    },
+    {
+      "image": "imgs/p2.jpg",
+      "narration": "全新降噪耳机，四十二分贝主动降噪，把地铁的轰鸣关在门外。",
+      "text": {
+        "headline": "42dB 主动降噪"
+      },
+      "motion": "pan_right",
+      "transition": "slideleft"
+    },
+    {
+      "image": "imgs/p3.jpg",
+      "narration": "单次续航十二小时，今天下单，立减一百元。",
+      "text": {
+        "headline": "限时立减 ¥100",
+        "sub": "点击下方链接抢购"
+      },
+      "motion": "zoom_out",
+      "transition": "fade"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "_comment": "Starting point for a 9:16 product video. Delete any field you are not deliberately changing -- every one of them has a sensible default, and a storyboard that overrides nothing is far easier to revise. Full schema: references/storyboard.md",
+
+  "output": "out/final.mp4",
+  "aspect": "9:16",
+  "fps": 30,
+
+  "voice": {
+    "name": "zh-CN-XiaoxiaoNeural",
+    "_voices": "zh-CN-YunxiNeural (younger male) | zh-CN-YunjianNeural (presenter male) | zh-CN-XiaoyiNeural (lively female) | list all: python3 scripts/tts.py --list-voices zh-CN",
+    "rate": "+8%"
+  },
+
+  "frame_style": "../product-video/assets/styles/blur-soft.json",
+
+  "subtitles": {
+    "_comment": "margin_v 280 keeps captions clear of TikTok/Douyin UI. Set enabled:false to ship without burnt-in subtitles -- the .srt is written either way.",
+    "margin_v": 280
+  },
+
+  "bgm": {
+    "_comment": "Remove this block if you have no music. duck side-chains the track to the voice.",
+    "file": "assets/bgm.mp3",
+    "volume": 0.1,
+    "duck": true,
+    "fade": 2.0
+  },
+
+  "defaults": {
+    "transition": "fade",
+    "transition_duration": 0.5,
+    "motion": "auto"
+  },
+
+  "shots": [
+    {
+      "_comment": "HOOK. Name the viewer's situation in under 20 characters. This shot decides whether there is a video.",
+      "image": "imgs/01.jpg",
+      "narration": "每天通勤两小时，耳朵一直在受罪。",
+      "text": { "headline": "通勤两小时", "sub": "耳朵不该受罪" },
+      "motion": "zoom_in"
+    },
+    {
+      "_comment": "SELLING POINT. Spell numbers as they are spoken in narration; keep the digits in the on-screen text.",
+      "image": "imgs/02.jpg",
+      "narration": "所以我们把降噪做到了四十二分贝。",
+      "text": { "headline": "42dB 主动降噪" },
+      "transition": "slideleft"
+    },
+    {
+      "_comment": "PROOF. A number someone could check beats any superlative -- and superlatives are what get uploads rejected in China.",
+      "image": "imgs/03.jpg",
+      "narration": "上个月，一万两千人做了同样的选择。",
+      "text": { "headline": "已售 12,000+" }
+    },
+    {
+      "_comment": "CTA. Name the action and what they get. Keep the offer on screen -- most feed playback is muted.",
+      "image": "imgs/04.jpg",
+      "narration": "今天下单立减一百，链接在下面。",
+      "text": { "headline": "立减 ¥100", "sub": "点击下方链接" },
+      "transition": "fadewhite",
+      "tail": 0.8
+    }
+  ]
+}

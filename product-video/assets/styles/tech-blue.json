@@ -1,0 +1,7 @@
+{
+  "_comment": "Consumer electronics / SaaS. Deep navy gradient reads as premium on a phone screen and keeps white subtitles at full contrast.",
+  "background": { "type": "gradient", "colors": ["#0B1220", "#16457F"], "angle": 145 },
+  "product": { "scale": 0.78, "radius": 40, "offset_y": -0.03, "trim_white": true,
+               "shadow": { "blur": 64, "opacity": 0.55, "dy": 30 } },
+  "vignette": 0.28
+}

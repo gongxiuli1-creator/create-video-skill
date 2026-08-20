@@ -1,0 +1,7 @@
+{
+  "_comment": "Universal default. The background is the product photo itself, blurred and darkened, so every shot inherits its own colours and the cut between shots feels related rather than random.",
+  "background": { "type": "blur", "blur": 64, "darken": 0.38, "saturation": 1.12 },
+  "product": { "scale": 0.80, "radius": 36, "offset_y": -0.02, "trim_white": true,
+               "shadow": { "blur": 56, "opacity": 0.45, "dy": 26 } },
+  "vignette": 0.22
+}
